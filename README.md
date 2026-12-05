@@ -2,7 +2,7 @@
 
 System zapisów na zawody strzeleckie — osobna instalacja dla każdego organizatora. Zawodnicy zapisują się bez zakładania konta, organizator prowadzi wydarzenia, płatności i listy startowe w panelu.
 
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/TWOJA_NAZWA)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/WPAStudio)
 
 > Status: wersja pilotażowa / staging. Przed uruchomieniem produkcyjnym przeczytaj [docs/ETAP_5_RAPORT.md](docs/ETAP_5_RAPORT.md) (sekcja „Nadal do zrobienia przed GO”).
 
@@ -78,4 +78,4 @@ Staging w Dockerze: [docs/DEPLOYMENT_DOCKER_UBUNTU.md](docs/DEPLOYMENT_DOCKER_UB
 
 ## Wsparcie
 
-Jeśli projekt Ci się przydał, możesz postawić kawę: [buymeacoffee.com/TWOJA_NAZWA](https://buymeacoffee.com/TWOJA_NAZWA) ☕
+Jeśli projekt Ci się przydał, możesz postawić kawę: [buymeacoffee.com/TWOJA_NAZWA](https://buymeacoffee.com/WPAStudio) ☕
