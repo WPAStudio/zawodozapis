@@ -1,0 +1,11 @@
+# Tasks: Lista rezerwowa
+- [X] T001 Migracja waitlist_entries, model WaitlistEntry
+- [X] T002 Obłożenie konkurencji wlicza aktywne oferty
+- [X] T003 WaitlistService: join, process (expire + offer), withdraw, remove
+- [X] T004 createManualOrder: przyjęcie oferty w transakcji
+- [X] T005 [US1] Formularz na stronie zawodów + e-mail
+- [X] T006 [US2] Harmonogram + process po zwolnieniu miejsc
+- [X] T007 [US3] Strona statusu i przyjęcia oferty
+- [X] T008 [US4] Rezygnacja, panel listy rezerwowej, statystyki
+- [X] T009 Anonimizacja wpisów listy
+- [X] T010 Testy WaitlistTest (+ MySQL)

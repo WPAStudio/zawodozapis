@@ -1,0 +1,121 @@
+name: zawodozapis-staging
+
+services:
+  app:
+    build:
+      context: .
+      target: runtime
+    image: zawodozapis:staging
+    env_file: ${STAGING_ENV_FILE:-.env.staging}
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      - storage:/var/www/html/storage
+      - bootstrap_cache:/var/www/html/bootstrap/cache
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "php-fpm -t"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    networks: [private]
+
+  nginx:
+    build:
+      context: .
+      target: web
+    image: zawodozapis:web-staging
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:18080:8080"
+    volumes:
+      - storage:/var/www/html/storage:ro
+    depends_on:
+      app:
+        condition: service_healthy
+    networks: [private]
+
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    env_file: ${STAGING_ENV_FILE:-.env.staging}
+    command: ["mysqld", "--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$${MYSQL_USER} -p$${MYSQL_PASSWORD} --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    networks: [private]
+
+  queue:
+    image: zawodozapis:staging
+    env_file: ${STAGING_ENV_FILE:-.env.staging}
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    command: ["php", "artisan", "queue:work", "--tries=3", "--timeout=60", "--sleep=3"]
+    volumes:
+      - storage:/var/www/html/storage
+      - bootstrap_cache:/var/www/html/bootstrap/cache
+    depends_on:
+      app:
+        condition: service_healthy
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "php artisan about >/dev/null"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    networks: [private]
+
+  scheduler:
+    image: zawodozapis:staging
+    env_file: ${STAGING_ENV_FILE:-.env.staging}
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    command: ["php", "artisan", "schedule:work"]
+    volumes:
+      - storage:/var/www/html/storage
+      - bootstrap_cache:/var/www/html/bootstrap/cache
+    depends_on:
+      app:
+        condition: service_healthy
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "php artisan about >/dev/null"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    networks: [private]
+
+volumes:
+  mysql_data:
+    name: zawodozapis_staging_mysql
+  storage:
+    name: zawodozapis_staging_storage
+  bootstrap_cache:
+    name: zawodozapis_staging_bootstrap_cache
+
+networks:
+  private:
+    name: zawodozapis_staging_private
+    driver: bridge
