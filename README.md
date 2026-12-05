@@ -78,4 +78,4 @@ Staging w Dockerze: [docs/DEPLOYMENT_DOCKER_UBUNTU.md](docs/DEPLOYMENT_DOCKER_UB
 
 ## Wsparcie
 
-Jeśli projekt Ci się przydał, możesz postawić kawę: [buymeacoffee.com/TWOJA_NAZWA](https://buymeacoffee.com/WPAStudio) ☕
+Jeśli projekt Ci się przydał, możesz postawić kawę: [buymeacoffee.com/WPAStudio](https://buymeacoffee.com/WPAStudio) ☕
